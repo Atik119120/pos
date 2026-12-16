@@ -47,7 +47,7 @@ try {
 
   console.log("SQLite database initialized successfully:");
   console.log(`  Path:   ${info.dbPath}`);
-  console.log(`  Users:  ${info.usersCount} (hello@shofiullahahmmad.com / ${process.env.ADMIN_DEFAULT_PASSWORD || "119120"})`);
+  console.log(`  Users:  ${info.usersCount} (hello@shofiullahahammad.com / ${process.env.ADMIN_DEFAULT_PASSWORD || "119120"})`);
   console.log(`  Items:  ${info.itemsCount}`);
   console.log(`  Orders: ${info.ordersCount}`);
 } finally {

@@ -8,7 +8,7 @@ A complete full-stack Restaurant Point of Sale (POS), Kitchen Display / KOT, Tab
 
 The SQLite database comes pre-seeded with a single Admin account ready for presentations and deployment:
 
-- **Email:** `hello@shofiullahahmmad.com`
+- **Email:** `hello@shofiullahahammad.com`
 - **Password:** `119120`
 
 > You can add additional staff members anytime under **Settings → Staff & Roles**.
@@ -34,7 +34,7 @@ You can inspect `data/hunter-cafe.db` directly with **DB Browser for SQLite**, *
 npm run db:init
 ```
 
-This recreates `data/hunter-cafe.db` cleanly with initial menu/demo data and the `hello@shofiullahahmmad.com` Admin account.
+This recreates `data/hunter-cafe.db` cleanly with initial menu/demo data and the `hello@shofiullahahammad.com` Admin account.
 
 ---
 
@@ -61,7 +61,7 @@ npm run build
 npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and sign in with `hello@shofiullahahmmad.com` / `119120`.
+Open [http://localhost:3000](http://localhost:3000) and sign in with `hello@shofiullahahammad.com` / `119120`.
 
 ---
 

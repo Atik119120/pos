@@ -6,7 +6,7 @@ import Database from "better-sqlite3";
 import { initialSeedState } from "./seed";
 import { RestroState, StaffMember } from "./types";
 
-const DEFAULT_ADMIN_EMAIL = "hello@shofiullahahmmad.com";
+const DEFAULT_ADMIN_EMAIL = "hello@shofiullahahammad.com";
 const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_DEFAULT_PASSWORD || "119120";
 const SESSION_SECRET = process.env.AUTH_SECRET || "hunter-cafe-sqlite-session-secret-v1";
 export const SESSION_COOKIE_NAME = "hunter_pos_session";
