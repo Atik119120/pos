@@ -661,7 +661,7 @@ export const initialSeedState: RestroState = {
     {
       id: "st-admin",
       name: "Shofiullah Ahmed",
-      email: "hello@shofiullahahmed.com",
+      email: "hello@shofiullahahmmad.com",
       phone: "01700000000",
       role: "Admin",
       active: true,

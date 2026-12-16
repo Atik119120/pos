@@ -379,7 +379,7 @@ function StaffLoginGate() {
                   setEmail(e.target.value);
                   if (err) setErr("");
                 }}
-                placeholder="hello@shofiullahahmed.com"
+                placeholder="hello@shofiullahahmmad.com"
                 className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--pos-primary)]"
               />
             </div>
