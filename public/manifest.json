@@ -1,0 +1,21 @@
+{
+  "name": "Hunter Cafe POS",
+  "short_name": "Hunter Cafe",
+  "description": "Restaurant Point of Sale, Kitchen Display, Tables & QR Self-Ordering",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

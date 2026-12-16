@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" rx="20" fill="#FCE7F3"/>
+  <circle cx="80" cy="82" r="52" fill="#FFFFFF" stroke="#BE185D" stroke-width="3" stroke-opacity="0.25"/>
+  <circle cx="80" cy="82" r="40" fill="#BE185D" fill-opacity="0.14"/>
+  <circle cx="68" cy="74" r="14" fill="#BE185D" fill-opacity="0.85"/>
+  <circle cx="93" cy="78" r="12" fill="#831843" fill-opacity="0.75"/>
+  <circle cx="78" cy="94" r="11" fill="#BE185D" fill-opacity="0.65"/>
+  <path d="M55 64 Q80 48 105 64" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <rect x="38" y="122" width="84" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="80" y="137" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#831843">Steak</text>
+</svg>

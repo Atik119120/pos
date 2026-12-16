@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hunter Cafe — Restaurant POS (SQLite Edition)
 
-## Getting Started
+A complete full-stack Restaurant Point of Sale (POS), Kitchen Display / KOT, Table & QR Self-Order, Inventory & Procurement, Finance, and Thermal Receipt Printing system built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **SQLite (`better-sqlite3`)**.
 
-First, run the development server:
+---
+
+## Default Login Credentials
+
+The SQLite database comes pre-seeded with a single Admin account ready for presentations and deployment:
+
+- **Email:** `hello@shofiullahahmed.com`
+- **Password:** `119120`
+
+> You can add additional staff members anytime under **Settings → Staff & Roles**.
+
+---
+
+## SQLite Database
+
+- **Bundled Database File:** [`data/hunter-cafe.db`](./data/hunter-cafe.db)
+- **Normalized Tables (`lib/sqlite.ts`):**
+  - `users` — Staff login accounts with `scrypt` salted password hashes (`email`, `password_hash`, `role`, `active`)
+  - `menu_items` — Restaurant catalog, categories, stations, pricing, and stock status
+  - `orders` — POS & QR orders, due/open bills, bill/receipt print timestamps, and payment totals
+  - `raw_materials` — Inventory stock balances, minimum reorder levels, and unit costs
+  - `transactions` — Ledger inflows/outflows across Sales, Due Collections, Purchases, and Expenses
+  - `pos_state` — Full transactional POS state snapshot synchronized atomically alongside normalized tables
+
+You can inspect `data/hunter-cafe.db` directly with **DB Browser for SQLite**, **VS Code SQLite Viewer**, **DataGrip**, **DBeaver**, or `sqlite3`.
+
+### Re-seed / Reset Database
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run db:init
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This recreates `data/hunter-cafe.db` cleanly with initial menu/demo data and the `hello@shofiullahahmed.com` Admin account.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup & Run
 
-## Learn More
+```bash
+# 1. Install dependencies
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# 2. (Optional) Customize environment variables
+cp .env.example .env.local
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 3. Initialize or reset SQLite database (data/hunter-cafe.db is already included)
+npm run db:init
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 4. Run development server
+npm run dev
+```
 
-## Deploy on Vercel
+Or run the production build locally:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) and sign in with `hello@shofiullahahmed.com` / `119120`.
+
+---
+
+## API Endpoints
+
+- `GET /api/health` — SQLite connection status, database path, and row counts
+- `POST /api/auth/login` — Email & password authentication with HMAC-SHA256 HTTP-only cookie
+- `POST /api/auth/logout` — Clears session cookie
+- `GET /api/auth/session` — Current authenticated staff session
+- `GET /api/state` — Reads persisted POS state from SQLite
+- `POST /api/state` — Persists POS state mutations (and merges public `/qr-menu` orders) to SQLite
+- `POST /api/state/reset` — Resets SQLite data back to initial seeded state (authenticated)
+
+---
+
+## Deployment Notes
+
+Because the POS uses embedded **SQLite** (`data/hunter-cafe.db` in single-file `DELETE` journal mode):
+
+- **VPS / Railway / Render / Fly.io / Docker:** Works out-of-the-box with persistent disk (`DATABASE_PATH=/data/hunter-cafe.db`).
+- **Ephemeral Serverless Environments:** Automatically falls back to copying `data/hunter-cafe.db` to `/tmp/hunter-cafe.db` when the deployment directory is read-only.
